@@ -23,7 +23,39 @@ const ROOT = path.resolve(import.meta.dirname, '..')
 const OUTPUT_DIR = path.join(ROOT, 'public/github-stats')
 const CACHE_DIR = path.join(ROOT, 'node_modules/.cache/github-stats')
 
-const CARD_THEME = { bg_color: '30,e96443,904e95', title_color: 'fff', text_color: 'fff' }
+/** Colours of the home page, from src/styles/site.css. Change both together. */
+const THEME = {
+  night: '#12131a',
+  ink: '#eef0fb',
+  muted: '#8d92a8',
+  cobalt: '#4655ff',
+  cobaltSoft: '#c9cdff',
+}
+/** Contribution levels on the home page's cobalt scale, from no contributions to the most. */
+const LEVELS = ['#1f2130', '#2b3270', '#3a46b8', '#4655ff', '#9aa3ff'] as const
+/** Contribution levels that GitHub returns and lowlighter/metrics draws, in the same order. */
+const GITHUB_LEVELS = ['#ebedf0', '#9be9a8', '#40c463', '#30a14e', '#216e39'] as const
+
+/** github-readme-stats takes colours without the leading #. */
+const bare = (color: string) => color.slice(1)
+
+const CARD_THEME = {
+  bg_color: bare(THEME.night),
+  title_color: bare(THEME.cobaltSoft),
+  text_color: bare(THEME.ink),
+  icon_color: bare(THEME.cobaltSoft),
+  ring_color: bare(THEME.cobalt),
+  hide_border: 'true',
+}
+
+/** Recolours the lowlighter/metrics classic template to the home page palette. */
+const METRICS_CSS = [
+  `svg { color: ${THEME.muted} !important; }`,
+  `h1, h2, h3 { color: ${THEME.cobaltSoft} !important; }`,
+  `.field svg { fill: ${THEME.muted} !important; }`,
+  `footer { color: ${THEME.muted} !important; }`,
+  ...GITHUB_LEVELS.map((from, i) => `[fill="${from}" i] { fill: ${LEVELS[i]} !important; }`),
+].join('\n')
 /** Both cards share this width so they line up side by side. */
 const CARD_WIDTH = '467'
 
@@ -138,12 +170,14 @@ function metrics(file: string, options: Record<string, string>) {
       retries_delay: '10',
       // Fail instead of drawing the plugin error into the image.
       plugins_errors_fatal: 'yes',
+      extras_css: METRICS_CSS,
       ...options,
     }
-    // metrics reads URI-encoded INPUT_* variables, the way the official action passes them.
+    // metrics reads URI-encoded INPUT_* variables, the way the official action passes them,
+    // except extras_css, which it injects into the SVG as is.
     const envArgs = Object.entries(inputs).flatMap(([key, value]) => [
       '--env',
-      `INPUT_${key.toUpperCase()}=${encodeURIComponent(value)}`,
+      `INPUT_${key.toUpperCase()}=${key === 'extras_css' ? value : encodeURIComponent(value)}`,
     ])
     await run('docker', [
       'run',
@@ -233,7 +267,6 @@ await Promise.all([
   readmeStatsCard('stats.svg', 'api', {
     count_private: 'true',
     show_icons: 'true',
-    icon_color: 'fff',
     card_width: CARD_WIDTH,
   }),
   readmeStatsCard('top-langs.svg', 'topLangs', {
@@ -241,21 +274,24 @@ await Promise.all([
     langs_count: '8',
     card_width: CARD_WIDTH,
   }),
-  // The project's rainbow theme, recoloured for a white background.
+  // The project's rainbow theme on the home page's dark card colour.
   contrib3d('contrib-3d.svg', {
     type: 'rainbow',
-    backgroundColor: '#ffffff',
-    foregroundColor: '#1f2328',
-    strongColor: 'rgb(230,120,0)',
-    weakColor: '#57606a',
-    radarColor: 'rgb(230,120,0)',
+    backgroundColor: THEME.night,
+    foregroundColor: THEME.ink,
+    strongColor: THEME.cobaltSoft,
+    weakColor: THEME.muted,
+    radarColor: THEME.cobalt,
     growingAnimation: true,
     saturation: '70%',
-    contribLightness: ['92%', '70%', '60%', '50%', '42%'],
+    contribLightness: ['20%', '38%', '48%', '58%', '68%'],
     duration: '10s',
     hueRatio: -7,
   }),
-  snake('snake.svg', 'palette=github-light'),
+  snake(
+    'snake.svg',
+    `palette=github-dark&color_snake=${THEME.cobaltSoft}&color_dots=${LEVELS.join(',')}`,
+  ),
   // Sequential, so the metrics containers do not trip GitHub's secondary rate limits.
   (async () => {
     for (const [file, options] of metricsImages) await metrics(file, options)

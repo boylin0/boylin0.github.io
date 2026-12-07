@@ -1,0 +1,25 @@
+---
+import { AppsSection } from '@/features/home/apps/AppsSection'
+import { ContactSection } from '@/features/home/ContactSection'
+import { GithubActivitySection } from '@/features/home/GithubActivitySection'
+import { HeroStage } from '@/features/home/hero/HeroStage'
+import { RibbonLayer } from '@/features/home/ribbon/RibbonLayer'
+import { SkillsSection } from '@/features/home/SkillsSection'
+import SiteLayout from '@/layouts/SiteLayout.astro'
+---
+
+<SiteLayout title="BOYLIN0's Github Pages">
+  <RibbonLayer slot="decoration" client:idle />
+  <HeroStage client:load />
+  <SkillsSection />
+  <AppsSection client:visible />
+  <GithubActivitySection client:visible />
+  <ContactSection client:visible />
+  <script>
+    import { resolveLegacyHash } from '@/lib/legacy-routes'
+
+    // Hash URLs from the old site, such as /#LiveABC, point to the static pages that replaced them.
+    const target = resolveLegacyHash(window.location.hash)
+    if (target) window.location.replace(target)
+  </script>
+</SiteLayout>

@@ -7,7 +7,7 @@ on:
     branches: [master]
   schedule:
     # Redeploys daily so the GitHub stats cards stay current.
-    - cron: '0 3 * * *'
+    - cron: "0 3 * * *"
   workflow_dispatch:
 
 permissions:

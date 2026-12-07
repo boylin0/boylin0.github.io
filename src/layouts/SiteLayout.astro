@@ -1,0 +1,57 @@
+---
+import { Header } from '@/components/layout/Header'
+import { Reveal } from '@/components/Reveal'
+import '@/styles/global.css'
+import '@/styles/site.css'
+
+interface Props {
+  title: string
+}
+
+const { title } = Astro.props
+---
+
+<!doctype html>
+<html lang="zh-Hant" style="background: #07080c; color-scheme: dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#07080c" />
+    <meta name="description" content="This Website created by boylin0 (https://github.com/boylin0)." />
+    <title>{title}</title>
+    <link rel="icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
+
+    <meta property="og:url" content="https://boylin0.github.io" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="BOYLIN0's Github Pages" />
+    <meta property="og:description" content="This Website created by boylin0." />
+    <meta property="og:image" content="https://boylin0.github.io/opengraph.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta property="twitter:domain" content="boylin0.github.io" />
+    <meta property="twitter:url" content="https://boylin0.github.io" />
+    <meta name="twitter:title" content="BOYLIN0's Github Pages" />
+    <meta name="twitter:description" content="This Website created by boylin0." />
+    <meta name="twitter:image" content="https://boylin0.github.io/opengraph.png" />
+  </head>
+  <body>
+    <div id="top" class="home relative min-h-dvh">
+      <slot name="decoration" />
+      <Header client:load path={Astro.url.pathname} />
+      <main class="relative z-1">
+        <slot />
+      </main>
+      <footer
+        class="text-muted relative z-1 pr-(--gutter-right) pb-[max(2rem,env(safe-area-inset-bottom))] pl-(--gutter-left) text-sm"
+      >
+        <Reveal>Made by boylin0.</Reveal>
+      </footer>
+    </div>
+    <script>
+      import '@/scripts/reveal'
+    </script>
+  </body>
+</html>

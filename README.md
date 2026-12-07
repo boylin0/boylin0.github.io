@@ -1,60 +1,96 @@
 # BOYLIN0's Github Pages
 
-個人網站 https://boylin0.github.io 的原始碼，包含 LiveABC 解答工具與 FlappyDuck 小遊戲。
+Source of the personal site at https://boylin0.github.io.
 
-## 技術棧
+FlappyDuck and LiveABC are no longer maintained. The site serves their prebuilt static files from `public/flappybird/` and `public/liveabc/`, and their source is archived in [`legacy/`](legacy/README.md).
 
-| 項目 | 使用 |
-| :--- | :--- |
-| 框架 | React 19、TypeScript |
-| 建置 | Vite |
-| 路由 | TanStack Router，路由檔放在 `src/routes/` |
-| 樣式 | Tailwind CSS、shadcn/ui |
-| 遊戲引擎 | PixiJS |
-| Lint 與格式化 | Biome |
+## Tech stack
 
-## 如何在本機開發
+| Area            | Used                                                                         |
+| :-------------- | :--------------------------------------------------------------------------- |
+| Framework       | Astro static output, with React 19 and TypeScript for interactive components |
+| Pages           | `src/pages/`, each file builds into one HTML page                            |
+| Styling         | Tailwind CSS, shadcn/ui                                                      |
+| 3D              | three.js                                                                     |
+| Lint and format | Biome                                                                        |
 
-需要 Node.js 24 與 pnpm 11。
+Every page is rendered to complete HTML at build time. A React component that needs interaction gets `client:load`, `client:idle`, or `client:visible` in its `.astro` page, and only those components load JavaScript in the browser. Components without a directive output HTML only.
+
+## Project structure
+
+| Path                   | Contents                                                                                           |
+| :--------------------- | :------------------------------------------------------------------------------------------------- |
+| `src/pages/`           | One `.astro` file per page; the file path is the URL                                               |
+| `src/layouts/`         | The layout shared by every page                                                                    |
+| `src/features/<page>/` | Sections and scenes used by one page only: `home`, `story`, `not-found`                            |
+| `src/components/`      | UI shared by several pages; `layout/` holds the header, and shadcn/ui adds its components to `ui/` |
+| `src/hooks/`           | React hooks, one per file                                                                          |
+| `src/lib/`             | Framework-free helpers; `scene/` is the three.js stage that the hero and story scenes build on     |
+| `src/scripts/`         | Client scripts that pages load without React                                                       |
+| `src/styles/`          | `global.css` for Tailwind and shadcn/ui, `site.css` for the site's palette and motion              |
+| `scripts/`             | Node scripts run by `pnpm` commands                                                                |
+| `public/`              | Files served as they are                                                                           |
+| `legacy/`              | Archived source of FlappyDuck and LiveABC                                                          |
+| `design/`              | Design source files, not part of the build                                                         |
+
+Code used by one page lives in that page's feature folder. Move it to `src/components/`, `src/hooks/`, or `src/lib/` once a second page needs it.
+
+## How to develop locally
+
+You need Node.js 24 and pnpm 11.
 
 ```sh
 pnpm install
 pnpm dev
 ```
 
-## 常用指令
+## Commands
 
-| 指令 | 用途 |
-| :--- | :--- |
-| `pnpm dev` | 啟動開發伺服器 |
-| `pnpm build` | 建置到 `dist/` |
-| `pnpm preview` | 在本機預覽建置結果 |
-| `pnpm lint` | 檢查 lint 與格式 |
-| `pnpm lint:fix` | 自動修正 lint 與格式 |
-| `pnpm typecheck` | 型別檢查 |
-| `pnpm stats` | 產生首頁的 GitHub stats 圖 |
+| Command          | Purpose                                            |
+| :--------------- | :------------------------------------------------- |
+| `pnpm dev`       | Start the dev server                               |
+| `pnpm build`     | Build to `dist/`                                   |
+| `pnpm preview`   | Preview the build locally                          |
+| `pnpm lint`      | Check lint and formatting                          |
+| `pnpm lint:fix`  | Fix lint and formatting                            |
+| `pnpm typecheck` | Type check                                         |
+| `pnpm stats`     | Generate the GitHub stats images for the home page |
 
-## 如何部署
+## How to measure performance
 
-推送到 `master` 後，GitHub Actions 會執行 lint、型別檢查與建置，並部署到 GitHub Pages。Repo 的 Pages 來源必須設為 GitHub Actions。
+```sh
+pnpm perf
+```
 
-## 如何產生 GitHub stats 圖
+The command builds the site, serves `dist/` locally, and runs Lighthouse CI three times per page on mobile and on desktop. It ends with a table of the median run of each page, followed by the paths of the HTML reports in `.lighthouse/`.
 
-首頁 GitHub Activity 區塊的圖由 `pnpm stats` 產生到 `public/github-stats/`。部署 workflow 每天執行一次，產生失敗的圖在網站上會隱藏。
+Pages, runs, and score thresholds are set in `lighthouserc.json`. A score below its threshold prints a warning and does not fail the command.
 
-| 圖 | 來源 |
-| :--- | :--- |
-| 3D 貢獻日曆，白底彩虹配色 | yoshi389111/github-profile-3d-contrib |
-| 貪食蛇貢獻圖 | Platane/snk，需要 Docker |
-| stats 與常用語言卡片 | github-readme-stats |
-| 個人總覽、等角貢獻日曆、三年貢獻日曆 | lowlighter/metrics，需要 Docker |
+Scores depend on the machine running them. Compare runs on the same machine, and use PageSpeed Insights for the deployed site.
 
-完整執行約需 5 分鐘。
+## How to deploy
 
-這些圖需要具備 `repo` 與 `read:user` 權限的 classic personal access token。fine-grained token 無法使用。
+After a push to `master`, GitHub Actions runs lint, type check, and build, then deploys to GitHub Pages. The repository's Pages source must be set to GitHub Actions.
 
-- **部署時**：把 token 存成 repo secret `STATS_TOKEN`。沒有設定時改用 workflow 內建的 token，只統計公開資料，lowlighter/metrics 的圖則不會產生。
-- **本機開發時**：複製 `.env.example` 為 `.env.local` 並填入 `STATS_TOKEN`，再執行下列指令。
+## How to generate the GitHub stats images
+
+`pnpm stats` generates the images for the GitHub Activity section into `public/github-stats/`. The deploy workflow runs it once a day, and the site hides any image that fails to generate.
+
+| Image                                                          | Source                                |
+| :------------------------------------------------------------- | :------------------------------------ |
+| 3D contribution calendar, rainbow palette on a dark background | yoshi389111/github-profile-3d-contrib |
+| Snake contribution graph                                       | Platane/snk, requires Docker          |
+| Stats and top languages cards                                  | github-readme-stats                   |
+| Profile overview, isometric calendar, three-year calendar      | lowlighter/metrics, requires Docker   |
+
+Every image uses the home page's dark palette. The colors live in `THEME` in `scripts/generate-github-stats.ts`; update them together with the color tokens in `src/styles/site.css`.
+
+A full run takes about 5 minutes.
+
+The images need a classic personal access token with the `repo` and `read:user` scopes. Fine-grained tokens do not work.
+
+- **Deployment**: store the token as the repository secret `STATS_TOKEN`. Without it, the workflow falls back to its built-in token, which counts public activity only and skips the lowlighter/metrics images.
+- **Local development**: copy `.env.example` to `.env.local`, fill in `STATS_TOKEN`, then run:
 
   ```sh
   cp .env.example .env.local
@@ -62,14 +98,10 @@ pnpm dev
   pnpm dev
   ```
 
-## 如何新增 shadcn/ui 元件
+## How to add a shadcn/ui component
 
 ```sh
 pnpm dlx shadcn@latest add <component>
 ```
 
-元件會產生在 `src/components/ui/`。
-
-## 如何更新 LiveABC 題庫
-
-題庫在 `src/features/liveabc/data/problems.json`，格式為題號對應答案。在 LiveABC 頁面鍵入 `dev` 會出現「解析詳解」按鈕，貼上詳解頁的 HTML 後即可產生可貼進題庫的 JSON 片段。
+The component is generated in `src/components/ui/`.

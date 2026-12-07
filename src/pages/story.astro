@@ -1,0 +1,18 @@
+---
+import { StorySection } from '@/features/story/StorySection'
+import SiteLayout from '@/layouts/SiteLayout.astro'
+---
+
+<SiteLayout title="My Story · BOYLIN0's Github Pages">
+  <div class="pt-[clamp(7rem,14vh,10rem)]">
+    <StorySection client:load />
+  </div>
+  <div class="pr-(--gutter-right) pb-(--section-space) pl-(--gutter-left)">
+    <a
+      href="/#apps"
+      class="bg-paper hover:bg-cobalt hover:text-paper text-bg inline-flex h-12 items-center rounded-[10px] px-5 font-medium transition-colors active:translate-y-px"
+    >
+      See my apps
+    </a>
+  </div>
+</SiteLayout>

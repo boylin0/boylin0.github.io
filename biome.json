@@ -1,5 +1,5 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.5.14/schema.json",
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -8,11 +8,14 @@
   "files": {
     "includes": [
       "**",
-      "!src/routeTree.gen.ts",
       "!dist",
+      "!.astro",
+      "!.lighthouse",
+      "!.lighthouseci",
       "!design",
-      "!src/features/liveabc/data",
-      "!src/assets/lottie",
+      "!legacy",
+      "!public/flappybird",
+      "!public/liveabc",
       "!**/*.svg"
     ]
   },
@@ -41,13 +44,9 @@
     "rules": {
       "preset": "recommended",
       "nursery": {
-        "useSortedClasses": {
+        "useTailwindSortedClasses": {
           "level": "warn",
-          "fix": "safe",
-          "options": {
-            "attributes": ["className"],
-            "functions": ["cn", "clsx", "cva"]
-          }
+          "fix": "safe"
         }
       }
     }
@@ -70,5 +69,13 @@
         }
       }
     }
-  ]
+  ],
+  "tailwind": {
+    "attributes": ["class", "className"],
+    "mergeFunctions": ["cn", "clsx"],
+    "variantFunctions": ["cva"]
+  },
+  "html": {
+    "experimentalFullSupportEnabled": true
+  }
 }

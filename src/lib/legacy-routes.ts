@@ -1,10 +1,10 @@
 /**
- * Maps the fragment of hash-based URLs such as `/#LiveABC` to the current path.
+ * Maps the fragment of hash-based URLs such as `/#LiveABC` to the static page that replaced it.
  * Keys are lowercase.
  */
 const LEGACY_HASH_ROUTES = {
-  liveabc: '/liveabc',
-  flappybird: '/flappybird',
+  liveabc: '/liveabc/',
+  flappybird: '/flappybird/',
 } as const
 
 export type LegacyTarget = (typeof LEGACY_HASH_ROUTES)[keyof typeof LEGACY_HASH_ROUTES]
