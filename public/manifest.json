@@ -1,6 +1,6 @@
 {
-  "short_name": "BOYGHP",
-  "name": "BOYLIN0's Github Pages",
+  "short_name": "boylin0",
+  "name": "boylin0",
   "icons": [
     {
       "src": "favicon.ico",
@@ -18,8 +18,9 @@
       "sizes": "512x512"
     }
   ],
-  "start_url": ".",
+  "start_url": "/",
   "display": "standalone",
   "theme_color": "#07080c",
-  "background_color": "#07080c"
+  "background_color": "#07080c",
+  "description": "Software engineer building end to end, from front-end to infrastructure."
 }

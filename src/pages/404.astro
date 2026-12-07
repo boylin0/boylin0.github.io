@@ -3,6 +3,10 @@ import { NotFoundScreen } from '@/features/not-found/NotFoundScreen'
 import SiteLayout from '@/layouts/SiteLayout.astro'
 ---
 
-<SiteLayout title="Page not found · BOYLIN0's Github Pages">
+<SiteLayout
+  title="Page not found · boylin0"
+  description="This page does not exist on boylin0.github.io."
+  noindex
+>
   <NotFoundScreen client:load />
 </SiteLayout>

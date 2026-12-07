@@ -22,6 +22,8 @@ const PX_PER_SEC_PER_DEG = 240
 
 type AppCard = {
   title: string
+  /** BCP 47 language of the title when it is not English. */
+  titleLang?: string
   summary: string
   visual: ReactNode
   href: string
@@ -36,6 +38,7 @@ const APPS: AppCard[] = [
   },
   {
     title: 'LiveABC 自動產生解答工具',
+    titleLang: 'zh-Hant',
     summary: 'Answer keys for the NPTU LiveABC course.',
     href: '/liveabc/',
     visual: <ChecklistVisual />,
@@ -76,7 +79,10 @@ function Card({ app, bend }: { app: AppCard; bend: MotionValue<string> | 'none' 
           {app.visual}
         </div>
       </motion.div>
-      <h3 className="group-hover:text-cobalt-soft mt-5 text-2xl font-semibold tracking-[-0.02em] transition-colors">
+      <h3
+        lang={app.titleLang}
+        className="group-hover:text-cobalt-soft mt-5 text-2xl font-semibold tracking-[-0.02em] transition-colors"
+      >
         <Reveal variant="rise">{app.title}</Reveal>
       </h3>
       <p className="text-muted mt-2 max-w-xl">

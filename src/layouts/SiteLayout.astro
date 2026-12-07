@@ -1,41 +1,61 @@
 ---
+import bricolageLatin from '@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url'
 import { Header } from '@/components/layout/Header'
 import { Reveal } from '@/components/Reveal'
+import { OG_IMAGE_ALT, SITE_NAME } from '@/lib/site'
 import '@/styles/global.css'
 import '@/styles/site.css'
 
 interface Props {
+  /** The page title, followed by the site name unless it is the home page. */
   title: string
+  /** One or two sentences that describe this page in search results and link previews. */
+  description: string
+  /** Keeps the page out of search results. */
+  noindex?: boolean
+  /** Structured data for search engines, serialized into a JSON-LD script. */
+  jsonLd?: Record<string, unknown>
 }
 
-const { title } = Astro.props
+const { title, description, noindex = false, jsonLd } = Astro.props
+const canonical = new URL(Astro.url.pathname, Astro.site).href
+const ogImage = new URL('/opengraph.png', Astro.site).href
 ---
 
 <!doctype html>
-<html lang="zh-Hant" style="background: #07080c; color-scheme: dark">
+<html lang="en" style="background: #07080c; color-scheme: dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#07080c" />
-    <meta name="description" content="This Website created by boylin0 (https://github.com/boylin0)." />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
     <link rel="preconnect" href="https://avatars.githubusercontent.com" crossorigin />
+    <link rel="preload" href={bricolageLatin} as="font" type="font/woff2" crossorigin />
 
-    <meta property="og:url" content="https://boylin0.github.io" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="BOYLIN0's Github Pages" />
-    <meta property="og:description" content="This Website created by boylin0." />
-    <meta property="og:image" content="https://boylin0.github.io/opengraph.png" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={OG_IMAGE_ALT} />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta property="twitter:domain" content="boylin0.github.io" />
-    <meta property="twitter:url" content="https://boylin0.github.io" />
-    <meta name="twitter:title" content="BOYLIN0's Github Pages" />
-    <meta name="twitter:description" content="This Website created by boylin0." />
-    <meta name="twitter:image" content="https://boylin0.github.io/opengraph.png" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={OG_IMAGE_ALT} />
+
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <div id="top" class="home relative min-h-dvh">

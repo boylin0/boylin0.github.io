@@ -12,6 +12,7 @@
       "!.astro",
       "!.lighthouse",
       "!.lighthouseci",
+      "!public/google*.html",
       "!design",
       "!legacy",
       "!public/flappybird",

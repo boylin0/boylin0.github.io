@@ -6,9 +6,27 @@ import { HeroStage } from '@/features/home/hero/HeroStage'
 import { RibbonLayer } from '@/features/home/ribbon/RibbonLayer'
 import { SkillsSection } from '@/features/home/SkillsSection'
 import SiteLayout from '@/layouts/SiteLayout.astro'
+import { GITHUB_PROFILE_URL, GITHUB_USER, SITE_URL } from '@/lib/site'
+
+const profile = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: 'boylin0',
+    url: SITE_URL,
+    image: `https://avatars.githubusercontent.com/${GITHUB_USER}`,
+    jobTitle: 'Software engineer',
+    sameAs: [GITHUB_PROFILE_URL],
+  },
+}
 ---
 
-<SiteLayout title="BOYLIN0's Github Pages">
+<SiteLayout
+  title="boylin0 · Software engineer, front-end to infrastructure"
+  description="Software engineer building end to end, from front-end to infrastructure. Reported security bugs to Sony and Dcard, ranked #9 on HITCON ZeroDay, and holds CompTIA Security+."
+  jsonLd={profile}
+>
   <RibbonLayer slot="decoration" client:idle />
   <HeroStage client:load />
   <SkillsSection />
