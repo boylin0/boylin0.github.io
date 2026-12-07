@@ -70,7 +70,7 @@ Scores depend on the machine running them. Compare runs on the same machine, and
 
 ## How to deploy
 
-After a push to `master`, GitHub Actions runs lint, type check, and build, then deploys to GitHub Pages. The repository's Pages source must be set to GitHub Actions.
+After a push to `main`, GitHub Actions runs lint, type check, and build, then deploys to GitHub Pages. The repository's Pages source must be set to GitHub Actions.
 
 ## How to generate the GitHub stats images
 
