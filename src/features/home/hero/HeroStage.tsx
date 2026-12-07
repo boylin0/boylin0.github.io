@@ -7,6 +7,7 @@ import { usePageVisible } from '@/hooks/use-page-visible'
 import { afterLoadIdle } from '@/lib/idle'
 import { createWebGLCanvas, isConstrainedDevice, releaseWebGLCanvas } from '@/lib/scene/webgl'
 import { HERO_STAGE_ID } from '@/lib/sections'
+import { GITHUB_PROFILE_URL } from '@/lib/site'
 import { cn } from '@/lib/utils'
 import type { DiveScene } from './dive/DiveScene'
 
@@ -141,8 +142,8 @@ export function HeroStage() {
         <div className="mt-6 flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
           {/* Shown without a reveal: it is the largest text on first paint, so hiding it delays LCP. */}
           <p className="text-muted pointer-events-auto max-w-xl text-[clamp(1rem,1.3vw,1.125rem)] leading-relaxed">
-            Software engineer building end to end, from front-end to infrastructure, and a security
-            hobbyist who has reported bugs to{' '}
+            Software engineer building end to end across front-end, back-end, system architecture,
+            and infrastructure, and a security hobbyist who has reported bugs to{' '}
             <a href={PROOF.sony} target="_blank" rel="noopener" className={proofLink}>
               Sony
             </a>{' '}
@@ -165,10 +166,12 @@ export function HeroStage() {
             className="pointer-events-auto flex flex-wrap items-center gap-x-6 gap-y-3"
           >
             <a
-              href="#apps"
+              href={GITHUB_PROFILE_URL}
+              target="_blank"
+              rel="noopener"
               className="bg-paper hover:bg-cobalt hover:text-paper text-bg inline-flex h-12 items-center rounded-[10px] px-5 font-medium transition-colors active:translate-y-px"
             >
-              See my apps
+              See my GitHub ↗
             </a>
             <a
               href="/story"

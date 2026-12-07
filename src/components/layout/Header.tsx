@@ -193,7 +193,7 @@ export function Header({ path }: { path: string }) {
               ))}
               <DropdownMenu.Separator className="bg-line mx-4 my-1 h-px" />
               <DropdownMenu.Item asChild>
-                {/* The arrow marks the one item that leaves the site in a new tab. */}
+                {/* The arrow marks a link that leaves the site in a new tab. */}
                 <a href={GITHUB_PROFILE_URL} target="_blank" rel="noopener" className={menuItem}>
                   GitHub ↗
                 </a>
