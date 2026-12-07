@@ -16,6 +16,7 @@
     "lint:fix": "biome check --write .",
     "format": "biome format --write .",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.node.json",
+    "flappy-preview": "node scripts/generate-flappy-preview.ts",
     "stats": "node --env-file-if-exists=.env --env-file-if-exists=.env.local scripts/generate-github-stats.ts",
     "prepare": "husky",
     "perf": "astro build && lhci autorun && lhci autorun --collect.settings.preset=desktop --upload.outputDir=.lighthouse/desktop && node scripts/lighthouse-summary.ts"

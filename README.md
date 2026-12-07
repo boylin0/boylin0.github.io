@@ -46,15 +46,16 @@ pnpm dev
 
 ## Commands
 
-| Command          | Purpose                                            |
-| :--------------- | :------------------------------------------------- |
-| `pnpm dev`       | Start the dev server                               |
-| `pnpm build`     | Build to `dist/`                                   |
-| `pnpm preview`   | Preview the build locally                          |
-| `pnpm lint`      | Check lint and formatting                          |
-| `pnpm lint:fix`  | Fix lint and formatting                            |
-| `pnpm typecheck` | Type check                                         |
-| `pnpm stats`     | Generate the GitHub stats images for the home page |
+| Command               | Purpose                                            |
+| :-------------------- | :------------------------------------------------- |
+| `pnpm dev`            | Start the dev server                               |
+| `pnpm build`          | Build to `dist/`                                   |
+| `pnpm preview`        | Preview the build locally                          |
+| `pnpm lint`           | Check lint and formatting                          |
+| `pnpm lint:fix`       | Fix lint and formatting                            |
+| `pnpm typecheck`      | Type check                                         |
+| `pnpm stats`          | Generate the GitHub stats images for the home page |
+| `pnpm flappy-preview` | Regenerate the animated FlappyBird card image      |
 
 ## How to measure performance
 
