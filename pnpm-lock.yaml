@@ -17,6 +17,9 @@ importers:
       '@fontsource-variable/bricolage-grotesque':
         specifier: ^5.3.0
         version: 5.3.0
+      '@paper-design/shaders-react':
+        specifier: 0.0.84
+        version: 0.0.84(@types/react@19.3.3)(react@19.3.1)
       astro:
         specifier: ^7.4.14
         version: 7.4.14(@types/node@24.19.4)(jiti@2.7.0)(yaml@2.9.1)
@@ -894,6 +897,18 @@ packages:
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
+
+  '@paper-design/shaders-react@0.0.84':
+    resolution: {integrity: sha512-Lq7OsitcVnDpZAFzZN3SPWYI9vfuQFsj9o7vmHPWDOLOmiwTFYyGOx7+yngc9+M2zjohn5nNME/SVdbXLIxVrw==}
+    peerDependencies:
+      '@types/react': ^18 || ^19
+      react: ^18 || ^19
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@paper-design/shaders@0.0.84':
+    resolution: {integrity: sha512-Ujcxv+nMB6Mvp7Ew3fRWU/QtEXSxR4KOZTKrgMkVV7Q66EEuDlhpFasbMcmIs9Qd2mzfnIGDxpYCTS0Q1gdQxA==}
 
   '@paulirish/trace_engine@0.0.67':
     resolution: {integrity: sha512-AWZSKQDwbWKIO//xGvM8isSyDgEDZWDq12SbMQMxl6eE9ZgWaoc9n/2d7REjwcRANyA1Zjo1rVfJiSRFFGKUww==}
@@ -5330,6 +5345,15 @@ snapshots:
   '@oxc-project/types@0.152.0': {}
 
   '@oxc-project/types@0.160.0': {}
+
+  '@paper-design/shaders-react@0.0.84(@types/react@19.3.3)(react@19.3.1)':
+    dependencies:
+      '@paper-design/shaders': 0.0.84
+      react: 19.3.1
+    optionalDependencies:
+      '@types/react': 19.3.3
+
+  '@paper-design/shaders@0.0.84': {}
 
   '@paulirish/trace_engine@0.0.67':
     dependencies:

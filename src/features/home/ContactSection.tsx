@@ -1,17 +1,25 @@
+import { MeshGradient } from '@paper-design/shaders-react'
 import { useEffect, useState } from 'react'
 import { Avatar } from '@/components/Avatar'
 import { Reveal, RevealBox } from '@/components/Reveal'
+import { useMotionPrefs } from '@/hooks/use-motion-prefs'
+import { useShaderSurface } from '@/hooks/use-shader-surface'
 import { CONTACT_ID } from '@/lib/sections'
 import { CONTACT_EMAIL, GITHUB_PROFILE_URL } from '@/lib/site'
 
 /** Milliseconds the copy confirmation stays on the button. */
 const COPIED_MS = 2000
 
+/** Every color keeps the white text above 4.5:1. */
+const MESH_COLORS = ['#4655ff', '#7a3cf0', '#2a2fcf', '#1b1f8a']
+
 const button =
   'inline-flex h-12 items-center justify-center rounded-[10px] px-5 font-medium transition-colors active:translate-y-px'
 
 export function ContactSection() {
   const [copy, setCopy] = useState<'idle' | 'copied' | 'failed'>('idle')
+  const { still } = useMotionPrefs()
+  const shader = useShaderSurface()
 
   useEffect(() => {
     if (copy !== 'copied') return
@@ -32,8 +40,22 @@ export function ContactSection() {
     <section
       id={CONTACT_ID}
       aria-labelledby="contact-title"
-      className="bg-cobalt text-paper mr-(--gutter-right) mb-[clamp(3rem,6vw,5rem)] ml-(--gutter-left) rounded-(--radius) px-[clamp(1.5rem,6vw,6rem)] py-[clamp(3.5rem,8vw,6rem)]"
+      className="bg-cobalt text-paper relative isolate mr-(--gutter-right) mb-[clamp(3rem,6vw,5rem)] ml-(--gutter-left) overflow-hidden rounded-(--radius) px-[clamp(1.5rem,6vw,6rem)] py-[clamp(3.5rem,8vw,6rem)]"
     >
+      {shader.ready && (
+        <MeshGradient
+          aria-hidden="true"
+          className="animate-in fade-in absolute inset-0 -z-10 duration-1000"
+          colors={MESH_COLORS}
+          distortion={0.8}
+          swirl={0.35}
+          grainOverlay={0.12}
+          speed={still ? 0 : 0.25}
+          frame={8000}
+          minPixelRatio={shader.minPixelRatio}
+          maxPixelCount={shader.maxPixelCount}
+        />
+      )}
       <div className="flex flex-wrap items-end gap-x-[clamp(1rem,2.5vw,2rem)] gap-y-5">
         <Avatar
           className="ring-paper/30 @container size-[clamp(3.5rem,2.5rem_+_2vw,5rem)] ring-4"
